@@ -180,3 +180,25 @@ export async function deletePost(fd: FormData) {
   revalidatePath("/", "layout");
   redirect("/dashboard/posts?deleted=1");
 }
+
+// ---------------------------------------------------------------------------
+// Inquiries
+// ---------------------------------------------------------------------------
+
+export async function setInquiryStatus(fd: FormData) {
+  const { sql } = await requireAdmin();
+  const id = text(fd, "id");
+  const status = text(fd, "status");
+  if (isUuid(id) && ["new", "replied", "archived"].includes(status)) {
+    await sql`update inquiries set status = ${status} where id = ${id}`;
+  }
+  revalidatePath("/dashboard", "layout");
+}
+
+export async function deleteInquiry(fd: FormData) {
+  const { sql } = await requireAdmin();
+  const id = text(fd, "id");
+  if (isUuid(id)) await sql`delete from inquiries where id = ${id}`;
+  revalidatePath("/dashboard", "layout");
+  redirect("/dashboard/inquiries?deleted=1");
+}

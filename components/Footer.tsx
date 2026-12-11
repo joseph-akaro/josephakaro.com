@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { navLinks } from "@/lib/site";
 import { GetInTouch } from "./site/Shared";
+import { SectionLink } from "./site/SectionLink";
 
 export default function Footer() {
   return (
@@ -21,7 +22,7 @@ export default function Footer() {
         <ul className="flex flex-wrap justify-center gap-6 text-sm text-ink">
           <li><Link href="/">Home</Link></li>
           {navLinks.map((l) => (
-            <li key={l.title}><Link href={l.url}>{l.title}</Link></li>
+            <li key={l.title}><SectionLink href={l.url}>{l.title}</SectionLink></li>
           ))}
           <li><Link href="/dashboard">Dashboard</Link></li>
         </ul>

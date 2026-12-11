@@ -82,3 +82,21 @@ values
    E'AkaroPay is a unified payment system for the East African market.',
    null, null, '{"Fintech","Next.js"}', '/meta.png', true, true, 4)
 on conflict (slug) do nothing;
+
+-- Inquiries from the "Get In Touch" form on the public site.
+create table if not exists inquiries (
+  id             uuid primary key default gen_random_uuid(),
+  name           text not null,
+  email          text not null,
+  phone          text,
+  inquiry_type   text not null,
+  description    text not null,
+  budget         text,
+  timeline       text,
+  reference_link text,
+  status         text not null default 'new' check (status in ('new', 'replied', 'archived')),
+  created_at     timestamptz not null default now()
+);
+
+create index if not exists inquiries_created_idx on inquiries (created_at desc);
+create index if not exists inquiries_email_idx on inquiries (lower(email), created_at desc);

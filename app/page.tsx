@@ -8,13 +8,15 @@ import Projects from "@/components/Projects";
 import Skills from "@/components/Skills";
 import About from "@/components/About";
 import Footer from "@/components/Footer";
+import { SectionScroller } from "@/components/site/SectionLink";
 
-// Backoffice saves refresh pages instantly; this also picks up edits made directly in Supabase.
+// Backoffice saves refresh pages instantly; this also picks up edits made directly in the database.
 export const revalidate = 600;
 
 export default function Home() {
   return (
     <main className="bg-white text-ink">
+      <SectionScroller />
       <Header />
       <Hero />
       <Showcase />

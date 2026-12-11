@@ -1,6 +1,5 @@
 import { ArrowRight } from "lucide-react";
 import Contact from "@/components/forms/Contact";
-import { form } from "@/lib/site";
 import { cn } from "@/lib/utils";
 
 /** Small italic serif kicker above section titles, e.g. "/ Best Projects". */
@@ -24,7 +23,6 @@ export function SectionTitle({ children, className }: { children: React.ReactNod
 export function GetInTouch({ label = "Get In Touch", className }: { label?: string; className?: string }) {
   return (
     <Contact
-      {...form}
       trigger={
         <button
           type="button"

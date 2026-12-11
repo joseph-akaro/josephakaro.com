@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { ExternalLink, FolderKanban, LayoutDashboard, PenLine } from "lucide-react";
+import { ExternalLink, FolderKanban, Inbox, LayoutDashboard, PenLine } from "lucide-react";
 import { LogoutButton } from "@/components/logout-button";
 import { requireAdmin } from "@/lib/admin";
 
@@ -12,10 +12,12 @@ const nav = [
   { href: "/dashboard", label: "Overview", icon: LayoutDashboard },
   { href: "/dashboard/projects", label: "Projects", icon: FolderKanban },
   { href: "/dashboard/posts", label: "Blog posts", icon: PenLine },
+  { href: "/dashboard/inquiries", label: "Inquiries", icon: Inbox },
 ];
 
 export default async function AdminLayout({ children }: { children: React.ReactNode }) {
-  const { email } = await requireAdmin();
+  const { email, sql } = await requireAdmin();
+  const [{ n: unread }] = await sql`select count(*)::int as n from inquiries where status = 'new'`;
 
   return (
     <div className="min-h-dvh bg-neutral-50 text-ink md:grid md:grid-cols-[15rem_1fr]">
@@ -28,6 +30,9 @@ export default async function AdminLayout({ children }: { children: React.ReactN
           {nav.map(({ href, label, icon: Icon }) => (
             <Link key={href} href={href} className="flex shrink-0 items-center gap-2.5 rounded-xl px-3 py-2 text-sm text-ink/70 transition hover:bg-neutral-100 hover:text-ink">
               <Icon className="size-4" /> {label}
+              {href === "/dashboard/inquiries" && unread > 0 && (
+                <span className="ml-auto rounded-full bg-lime px-2 py-0.5 text-xs font-medium text-ink">{unread}</span>
+              )}
             </Link>
           ))}
           <Link href="/" target="_blank" className="flex shrink-0 items-center gap-2.5 rounded-xl px-3 py-2 text-sm text-ink/70 transition hover:bg-neutral-100 hover:text-ink">

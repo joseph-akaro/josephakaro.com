@@ -13,9 +13,9 @@ export const form = {
 }
 
 export const navLinks = [
-    { title: "About", url: "#about" },
-    { title: "Skills", url: "#skills" },
-    { title: "Projects", url: "#projects" },
+    { title: "About", url: "/#about" },
+    { title: "Skills", url: "/#skills" },
+    { title: "Projects", url: "/#projects" },
     { title: "Blog", url: "/blog" },
 ]
 

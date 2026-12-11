@@ -21,7 +21,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="en" className={cn("font-sans", urbanist.variable, instrumentSerif.variable)}>
+    <html lang="en" data-scroll-behavior="smooth" className={cn("font-sans", urbanist.variable, instrumentSerif.variable)}>
       <body className="antialiased">
         {children}
       </body>

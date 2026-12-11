@@ -5,6 +5,7 @@ import Link from "next/link";
 import { Menu, X } from "lucide-react";
 import { navLinks } from "@/lib/site";
 import { GetInTouch } from "./site/Shared";
+import { SectionLink } from "./site/SectionLink";
 
 export default function Header() {
     const [open, setOpen] = useState(false);
@@ -19,12 +20,12 @@ export default function Header() {
                 <ul className="hidden items-center gap-1 rounded-full border border-black/5 bg-white/60 p-1 backdrop-blur md:flex">
                     {navLinks.map((link) => (
                         <li key={link.title}>
-                            <Link
+                            <SectionLink
                                 href={link.url}
                                 className="block rounded-full px-4 py-1.5 text-sm text-ink/80 transition hover:bg-white hover:text-ink"
                             >
                                 {link.title}
-                            </Link>
+                            </SectionLink>
                         </li>
                     ))}
                 </ul>
@@ -49,9 +50,9 @@ export default function Header() {
                     <ul className="flex flex-col gap-4 text-lg text-ink">
                         {navLinks.map((link) => (
                             <li key={link.title}>
-                                <Link href={link.url} onClick={() => setOpen(false)}>
+                                <SectionLink href={link.url} onClick={() => setOpen(false)}>
                                     {link.title}
-                                </Link>
+                                </SectionLink>
                             </li>
                         ))}
                     </ul>

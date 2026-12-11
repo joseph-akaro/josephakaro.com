@@ -189,3 +189,7 @@
 /* Smaller long-form text for project update cards. */
 .prose-site.prose-compact { font-size: 0.9375rem; line-height: 1.65; }
 .prose-site.prose-compact > * + * { margin-top: 0.75em; }
+
+/* "Saved" confirmation that fades out after a few seconds. */
+@keyframes saved-flash { 0%, 75% { opacity: 1; } 100% { opacity: 0.45; } }
+.saved-flash { animation: saved-flash 5s ease forwards; }

@@ -155,3 +155,12 @@ create table if not exists verified_emails (
   email        text primary key,
   verified_at  timestamptz not null default now()
 );
+
+-- Developer profile shown on the homepage (single row, edited in the backoffice).
+-- Stored as JSON so fields can evolve; lib/profile.ts fills in defaults for anything missing.
+create table if not exists profile (
+  id          integer primary key default 1 check (id = 1),
+  data        jsonb not null default '{}'::jsonb,
+  updated_at  timestamptz not null default now()
+);
+insert into profile (id) values (1) on conflict (id) do nothing;

@@ -4,7 +4,7 @@ import { getSql } from "@/lib/db";
 
 /**
  * Guard for every backoffice page and server action.
- * Signed out → login; signed in but not listed in the `admins` table → /dashboard/denied.
+ * Signed out → login; signed in but not listed in the `admins` table → their client portal.
  * The server talks to Postgres with full rights, so this check is the access control.
  */
 export async function requireAdmin() {
@@ -23,7 +23,7 @@ export async function requireAdmin() {
     console.error("admin check failed:", (e as Error).message);
     redirect("/dashboard/denied?reason=setup");
   }
-  if (!allowed) redirect("/dashboard/denied");
+  if (!allowed) redirect("/portal");
 
   return { sql, email, name: session.user.name as string | undefined };
 }

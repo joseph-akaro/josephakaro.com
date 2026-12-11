@@ -1,7 +1,7 @@
 import { NextResponse, type NextRequest } from "next/server";
 import { getAuth, isAuthConfigured } from "@/lib/auth/server";
 
-/** Backoffice routes: send signed-out visitors to the login page and keep the session fresh. */
+/** Backoffice and client portal routes: send signed-out visitors to the login page and keep the session fresh. */
 export default async function proxy(request: NextRequest) {
   // Before Neon Auth is set up, let /dashboard explain the setup steps.
   if (!isAuthConfigured()) return NextResponse.next();
@@ -9,5 +9,5 @@ export default async function proxy(request: NextRequest) {
 }
 
 export const config = {
-  matcher: ["/dashboard/:path*"],
+  matcher: ["/dashboard/:path*", "/portal/:path*"],
 };

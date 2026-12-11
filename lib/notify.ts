@@ -16,7 +16,7 @@ export type InquiryAlert = {
 const esc = (s: string) =>
   s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 
-function siteUrl() {
+export function siteUrl() {
   const url = process.env.NEXT_PUBLIC_SITE_URL || (process.env.VERCEL_PROJECT_PRODUCTION_URL ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}` : "http://localhost:3000");
   return url.replace(/\/$/, "");
 }
@@ -89,4 +89,85 @@ export async function sendInquiryAlert(q: InquiryAlert) {
   } catch (e) {
     console.error("Inquiry alert failed:", (e as Error).message);
   }
+}
+
+// ---------------------------------------------------------------------------
+// Client portal emails
+// ---------------------------------------------------------------------------
+
+type Email = { to: string; subject: string; html: string; text: string; replyTo?: string };
+
+/** Sends one email through Resend. Returns an error message instead of throwing. */
+export async function sendEmail(e: Email): Promise<string | null> {
+  const key = process.env.RESEND_API_KEY;
+  if (!key) return "Email isn't set up (RESEND_API_KEY missing).";
+  try {
+    const res = await fetch("https://api.resend.com/emails", {
+      method: "POST",
+      headers: { Authorization: `Bearer ${key}`, "Content-Type": "application/json" },
+      body: JSON.stringify({
+        from: process.env.INQUIRY_FROM_EMAIL || "Portfolio <onboarding@resend.dev>",
+        to: [e.to],
+        reply_to: e.replyTo || process.env.INQUIRY_NOTIFY_EMAIL || undefined,
+        subject: e.subject,
+        html: e.html,
+        text: e.text,
+      }),
+      signal: AbortSignal.timeout(10_000),
+    });
+    if (res.ok) return null;
+    const body = await res.text();
+    console.error("Email failed:", res.status, body);
+    return `Email failed (${res.status}).`;
+  } catch (err) {
+    console.error("Email failed:", (err as Error).message);
+    return "Email failed to send.";
+  }
+}
+
+function shell(title: string, bodyHtml: string, cta: { label: string; href: string }) {
+  return `<!doctype html><html><body style="margin:0;background:#f5f5f4;font-family:-apple-system,Segoe UI,Helvetica,Arial,sans-serif;color:#111">
+  <div style="max-width:560px;margin:0 auto;padding:32px 20px">
+    <p style="font-family:Georgia,serif;font-style:italic;font-size:20px;margin:0 0 16px">Joseph Akaro</p>
+    <div style="background:#fff;border-radius:20px;padding:28px;border:1px solid #e7e5e4">
+      <h1 style="margin:0 0 14px;font-size:22px;font-weight:500">${esc(title)}</h1>
+      ${bodyHtml}
+      <a href="${esc(cta.href)}" style="display:inline-block;margin-top:22px;background:#111;color:#fff;text-decoration:none;padding:11px 20px;border-radius:999px;font-size:14px">${esc(cta.label)}</a>
+    </div>
+    <p style="text-align:center;font-size:12px;color:#a8a29e;margin-top:16px">Reply to this email any time to reach me directly.</p>
+  </div></body></html>`;
+}
+
+const para = (t: string) => `<p style="margin:0 0 12px;font-size:15px;line-height:1.6;color:#44403c;white-space:pre-line">${esc(t)}</p>`;
+
+export function clientInviteEmail(p: { clientName: string; clientEmail: string; title: string }) {
+  const portal = `${siteUrl()}/portal`;
+  const signUp = `${siteUrl()}/auth/sign-up?email=${encodeURIComponent(p.clientEmail)}`;
+  const first = p.clientName.split(" ")[0];
+  const lines = [
+    `Hi ${first},`,
+    `Welcome aboard! I've set up a private page where you can follow “${p.title}” — the current development stage, upcoming milestones and my progress updates.`,
+    `Create your account with this email address (${p.clientEmail}) to see it. If you already have one, just sign in.`,
+  ];
+  return {
+    to: p.clientEmail,
+    subject: `Your project portal is ready — ${p.title}`,
+    html: shell(`Your project portal is ready`, lines.map(para).join(""), { label: "Open my project", href: signUp }),
+    text: [...lines, "", `Create your account: ${signUp}`, `Portal: ${portal}`].join("\n\n"),
+  };
+}
+
+export function clientUpdateEmail(p: { clientName: string; clientEmail: string; title: string; projectId: string; body: string; stageLabel: string; progress: number }) {
+  const link = `${siteUrl()}/portal/${p.projectId}`;
+  const first = p.clientName.split(" ")[0];
+  const html =
+    para(`Hi ${first}, here's the latest on “${p.title}”.`) +
+    `<p style="margin:0 0 14px;font-size:13px;color:#78716c">Stage: <b style="color:#111">${esc(p.stageLabel)}</b> · Progress: <b style="color:#111">${p.progress}%</b></p>` +
+    `<div style="border-left:3px solid #a3e635;padding:4px 0 4px 14px;margin:0 0 4px">${para(p.body)}</div>`;
+  return {
+    to: p.clientEmail,
+    subject: `Project update: ${p.title}`,
+    html: shell("New project update", html, { label: "View project", href: link }),
+    text: `Hi ${first}, here's the latest on "${p.title}" (${p.stageLabel}, ${p.progress}%).\n\n${p.body}\n\nView project: ${link}`,
+  };
 }

@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { ExternalLink, FolderKanban, Inbox, LayoutDashboard, PenLine } from "lucide-react";
+import { Briefcase, ExternalLink, FolderKanban, Inbox, LayoutDashboard, PenLine } from "lucide-react";
 import { LogoutButton } from "@/components/logout-button";
 import { requireAdmin } from "@/lib/admin";
 
@@ -13,6 +13,7 @@ const nav = [
   { href: "/dashboard/projects", label: "Projects", icon: FolderKanban },
   { href: "/dashboard/posts", label: "Blog posts", icon: PenLine },
   { href: "/dashboard/inquiries", label: "Inquiries", icon: Inbox },
+  { href: "/dashboard/clients", label: "Clients", icon: Briefcase },
 ];
 
 export default async function AdminLayout({ children }: { children: React.ReactNode }) {

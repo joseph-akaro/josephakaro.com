@@ -24,7 +24,7 @@ export default function Footer() {
           {navLinks.map((l) => (
             <li key={l.title}><SectionLink href={l.url}>{l.title}</SectionLink></li>
           ))}
-          <li><Link href="/dashboard">Dashboard</Link></li>
+          <li><Link href="/portal">Client login</Link></li>
         </ul>
         <p className="text-xs text-ink/50">© {new Date().getFullYear()} Joseph Akaro. All rights reserved.</p>
       </div>

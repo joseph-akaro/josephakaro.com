@@ -100,3 +100,58 @@ create table if not exists inquiries (
 
 create index if not exists inquiries_created_idx on inquiries (created_at desc);
 create index if not exists inquiries_email_idx on inquiries (lower(email), created_at desc);
+
+-- ---------------------------------------------------------------------------
+-- Client portal: onboarded client projects, their milestones and progress updates.
+-- Clients sign in with Neon Auth using the email on the project; the server
+-- only returns projects whose client_email matches the signed-in user.
+-- ---------------------------------------------------------------------------
+create table if not exists client_projects (
+  id            uuid primary key default gen_random_uuid(),
+  client_name   text not null,
+  client_email  text not null,
+  company       text,
+  title         text not null,
+  summary       text not null default '',
+  stage         text not null default 'discovery'
+                check (stage in ('discovery', 'design', 'development', 'testing', 'launch', 'support')),
+  status        text not null default 'active' check (status in ('active', 'paused', 'completed')),
+  start_date    date,
+  target_date   date,
+  live_url      text,
+  staging_url   text,
+  inquiry_id    uuid references inquiries(id) on delete set null,
+  created_at    timestamptz not null default now(),
+  updated_at    timestamptz not null default now()
+);
+create index if not exists client_projects_email_idx on client_projects (lower(client_email));
+drop trigger if exists client_projects_touch on client_projects;
+create trigger client_projects_touch before update on client_projects
+  for each row execute function touch_updated_at();
+
+create table if not exists milestones (
+  id            uuid primary key default gen_random_uuid(),
+  project_id    uuid not null references client_projects(id) on delete cascade,
+  title         text not null,
+  description   text not null default '',
+  due_date      date,
+  status        text not null default 'upcoming' check (status in ('upcoming', 'in_progress', 'done')),
+  sort_order    integer not null default 0,
+  completed_at  timestamptz,
+  created_at    timestamptz not null default now()
+);
+create index if not exists milestones_project_idx on milestones (project_id, sort_order);
+
+create table if not exists project_updates (
+  id          uuid primary key default gen_random_uuid(),
+  project_id  uuid not null references client_projects(id) on delete cascade,
+  body        text not null,
+  created_at  timestamptz not null default now()
+);
+create index if not exists project_updates_project_idx on project_updates (project_id, created_at desc);
+
+-- Emails proven by a one-time code before the client portal shows any project.
+create table if not exists verified_emails (
+  email        text primary key,
+  verified_at  timestamptz not null default now()
+);

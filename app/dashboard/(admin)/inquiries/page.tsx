@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { Archive, Check, Mail, Phone, RotateCcw } from "lucide-react";
+import { Archive, Briefcase, Check, Mail, Phone, RotateCcw } from "lucide-react";
 import { requireAdmin } from "@/lib/admin";
 import { serialize } from "@/lib/db";
 import { deleteInquiry, setInquiryStatus } from "@/app/dashboard/actions";
@@ -114,6 +114,9 @@ export default async function AdminInquiries({ searchParams }: { searchParams: P
                   <a href={`mailto:${q.email}?subject=${subject}&body=${body}`} className="inline-flex items-center gap-1.5 rounded-full bg-ink px-4 py-1.5 text-sm text-white transition hover:bg-black">
                     <Mail className="size-4" /> Reply by email
                   </a>
+                  <Link href={`/dashboard/clients/new?inquiry=${q.id}`} className="inline-flex items-center gap-1.5 rounded-full bg-lime px-4 py-1.5 text-sm text-ink transition hover:bg-lime-400">
+                    <Briefcase className="size-4" /> Onboard as client
+                  </Link>
                   {q.status === "new" && (
                     <StatusButton id={q.id} status="replied" className="text-ink/70 hover:bg-neutral-100 hover:text-ink"><Check className="size-4" /> Mark replied</StatusButton>
                   )}

@@ -1,146 +1,31 @@
-import { ArrowBigDown, ArrowBigRight, ArrowBigUp, ArrowUpLeftSquare, Auth0, CameraSwitch, NeonTech, NextJs, Postgresql, SeaView } from "@boxicons/react";
-import { Card, CardAction, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from "./ui/card";
-import { Button } from "./ui/button";
-import Image from "next/image";
 import Link from "next/link";
+import { ArrowRight } from "lucide-react";
+import { getProjects } from "@/lib/content";
+import ProjectCard from "./ProjectCard";
+import { Kicker, SectionTitle } from "./site/Shared";
 
-export default function Projects() {
+/** Homepage "Selected Works": featured projects, each linking to its detail page. */
+export default async function Projects() {
+  const projects = await getProjects({ featuredOnly: true });
 
   return (
-    <section id="projects" className="flex flex-col items-center justify-center gap-6 sm:px-20 py-20 px-10">
-      <div className="flex flex-col gap-2 items-start w-full">
-          <h2>// project</h2>
-          <h1 className="text-4xl"><span className="text-foreground">Recent </span>Projects</h1>
-      </div>
-      <div className="grid sm:grid-rows-1 sm:grid-cols-2 gap-6 mt-1 w-full">
-        <Card className="max-w-full">
-            <CardHeader className="flex flex-col w-full">
-              <Link href={"/"} className="object-cover overflow-hidden w-full rounded-md">
-                <Image  alt={"Joseph Akaro Image"} src={'/meta.png'} width={550} height={550}/>
-              </Link>
-              <div className="w-full pt-2">
-                <CardTitle>
-                  <h1>AkaroPay</h1>
-                </CardTitle>
-                <CardDescription>
-                  A unified Payment system for eastern Africa Market
-                </CardDescription>
-              </div>
-            </CardHeader>
-            <CardContent>
-              <div className="flex items-center gap-4 w-full">
-                  <NextJs />
-                  <NeonTech />
-                  <Auth0 />
-                  <Postgresql />
-              </div>
-            </CardContent>
-            <CardFooter>
-              <Button className="w-full">
-                View Project
-                <span className="ml-2">
-                  <ArrowBigDown />
-                </span>
-              </Button>
-            </CardFooter>
-        </Card>
+    <section id="projects" className="relative isolate py-20">
+      <div className="glow-center pointer-events-none absolute inset-x-0 top-0 -z-10 h-[420px]" />
+      <div className="mx-auto max-w-7xl px-6 sm:px-10">
+        <div className="text-center">
+          <Kicker>Best Projects</Kicker>
+          <SectionTitle className="mt-2">Selected Works</SectionTitle>
+        </div>
 
-        <Card className="max-w-full">
-            <CardHeader className="flex flex-col w-full">
-              <Link href={"/"} className="object-cover w-full rounded-md">
-                <Image  alt={"Joseph Akaro Image"} src={'/meta.png'} className="object-scale-down" width={500} height={500}/>
-              </Link>
-              <div className="w-full pt-2">
-                <CardTitle>
-                  <h1>AkaroPay</h1>
-                </CardTitle>
-                <CardDescription>
-                  A unified Payment system for eastern Africa Market
-                </CardDescription>
-              </div>
-            </CardHeader>
-            <CardContent>
-              <div className="flex items-center gap-4 w-full">
-                  <NextJs />
-                  <NeonTech />
-                  <Auth0 />
-                  <Postgresql />
-              </div>
-            </CardContent>
-            <CardFooter>
-              <Button className="w-full">
-                View Project
-                <span className="ml-2">
-                  <ArrowBigDown />
-                </span>
-              </Button>
-            </CardFooter>
-        </Card>
+        <div className="mt-14 grid gap-x-8 gap-y-12 sm:grid-cols-2">
+          {projects.map((p) => <ProjectCard key={p.id} project={p} />)}
+        </div>
 
-        <Card className="max-w-full">
-            <CardHeader className="flex flex-col w-full">
-              <Link href={"/"} className="object-cover overflow-hidden w-full rounded-md">
-                <Image  alt={"Joseph Akaro Image"} src={'/meta.png'} width={550} height={550}/>
-              </Link>
-              <div className="w-full pt-2">
-                <CardTitle>
-                  <h1>AkaroPay</h1>
-                </CardTitle>
-                <CardDescription>
-                  A unified Payment system for eastern Africa Market
-                </CardDescription>
-              </div>
-            </CardHeader>
-            <CardContent>
-              <div className="flex items-center gap-4 w-full">
-                  <NextJs />
-                  <NeonTech />
-                  <Auth0 />
-                  <Postgresql />
-              </div>
-            </CardContent>
-            <CardFooter>
-              <Button className="w-full">
-                View Project
-                <span className="ml-2">
-                  <ArrowBigDown />
-                </span>
-              </Button>
-            </CardFooter>
-        </Card>
-
-        <Card className="max-w-full">
-            <CardHeader className="flex flex-col w-full">
-              <Link href={"/"} className="object-cover overflow-hidden w-full rounded-md">
-                <Image  alt={"Joseph Akaro Image"} src={'/meta.png'} width={550} height={550}/>
-              </Link>
-              <div className="w-full pt-2">
-                <CardTitle>
-                  <h1>AkaroPay</h1>
-                </CardTitle>
-                <CardDescription>
-                  A unified Payment system for eastern Africa Market
-                </CardDescription>
-              </div>
-            </CardHeader>
-            <CardContent>
-              <div className="flex items-center gap-4 w-full">
-                  <NextJs />
-                  <NeonTech />
-                  <Auth0 />
-                  <Postgresql />
-              </div>
-            </CardContent>
-            <CardFooter>
-              <Button className="w-full">
-                View Project
-                <span className="ml-2">
-                  <ArrowBigDown />
-                </span>
-              </Button>
-            </CardFooter>
-        </Card>
-
+        <div className="mt-14 text-center">
+          <Link href="/projects" className="inline-flex items-center gap-2 rounded-full border border-black/10 px-5 py-2.5 text-sm text-ink transition hover:bg-neutral-100">
+            View all projects <ArrowRight className="size-4" />
+          </Link>
+        </div>
       </div>
     </section>
   );

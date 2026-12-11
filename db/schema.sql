@@ -1,0 +1,84 @@
+-- Portfolio content in Neon (Lakebase Postgres). Apply with: npm run db:migrate
+-- Safe to re-run.
+
+-- Emails allowed into the backoffice. Add yours with:
+--   insert into admins (email) values ('you@example.com');
+create table if not exists admins (
+  email text primary key
+);
+
+create or replace function touch_updated_at()
+returns trigger
+language plpgsql
+as $$
+begin
+  new.updated_at = now();
+  return new;
+end;
+$$;
+
+create table if not exists projects (
+  id           uuid primary key default gen_random_uuid(),
+  slug         text not null unique,
+  title        text not null,
+  summary      text not null default '',
+  content      text not null default '',          -- Markdown
+  role         text,
+  organization text,
+  period       text,                               -- e.g. "2023 → Now"
+  tags         text[] not null default '{}',
+  stack        text[] not null default '{}',
+  cover_url    text,
+  live_url     text,
+  repo_url     text,
+  featured     boolean not null default false,     -- shown on the homepage
+  published    boolean not null default false,
+  sort_order   integer not null default 0,
+  created_at   timestamptz not null default now(),
+  updated_at   timestamptz not null default now()
+);
+
+drop trigger if exists projects_touch on projects;
+create trigger projects_touch before update on projects
+  for each row execute function touch_updated_at();
+
+create table if not exists posts (
+  id           uuid primary key default gen_random_uuid(),
+  slug         text not null unique,
+  title        text not null,
+  excerpt      text not null default '',
+  content      text not null default '',          -- Markdown
+  cover_url    text,
+  tags         text[] not null default '{}',
+  published    boolean not null default false,
+  published_at timestamptz,
+  created_at   timestamptz not null default now(),
+  updated_at   timestamptz not null default now()
+);
+
+drop trigger if exists posts_touch on posts;
+create trigger posts_touch before update on posts
+  for each row execute function touch_updated_at();
+
+create index if not exists posts_published_idx on posts (published, published_at desc);
+
+-- Starter content: the projects already on the homepage.
+insert into projects (slug, title, summary, content, role, organization, tags, cover_url, featured, published, sort_order)
+values
+  ('baobab', 'Baobab',
+   'Internal tool for the Digital Ministry Task Force — backend contributor',
+   E'Baobab is an internal tool built by the Digital Ministry Task Force.\n\n## My role\n\nI contributed to the backend: services, APIs and the data layer.',
+   'Backend Developer', 'Digital Ministry Task Force', '{"Internal Tool","Backend"}', null, true, true, 1),
+  ('focu-app', 'FOCU App',
+   'Community web & mobile app for university students — backend contributor',
+   E'FOCU App is a community platform for university students, available on the web and on mobile.\n\n## My role\n\nI contributed to the backend: services, APIs and the data layer.',
+   'Backend Developer', 'Digital Ministry Task Force', '{"Web & Mobile","Community"}', null, true, true, 2),
+  ('bright-future-academy', 'Bright Future Academy',
+   'School website with an admissions & student management dashboard',
+   E'A school website paired with a dashboard for admissions and student management.',
+   null, null, '{"Web App","Dashboard"}', '/school.png', true, true, 3),
+  ('akaropay', 'AkaroPay',
+   'A unified payment system for the East African market',
+   E'AkaroPay is a unified payment system for the East African market.',
+   null, null, '{"Fintech","Next.js"}', '/meta.png', true, true, 4)
+on conflict (slug) do nothing;

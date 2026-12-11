@@ -1,76 +1,65 @@
+"use client";
+
+import { useState } from "react";
 import Link from "next/link";
-import { Button } from "./ui/button";
-import { createClient } from "@/lib/supabase/server";
-import Contact from "./forms/Contact";
+import { Menu, X } from "lucide-react";
+import { navLinks } from "@/lib/site";
+import { GetInTouch } from "./site/Shared";
 
-const NavLink = [
-    {
-        title: "About",
-        url: "#about"
-    },
-    {
-        title: "Skills",
-        url: "#skills"
-    },
-    {
-        title: "Projects",
-        url: "#projects"
-    },
-    {
-        title: "Experiences",
-        url: "experiences"
-    },
-    {
-        title: "Blog",
-        url: "#blog"
-    }
-]
-
-export const form = {
-    name: "What's your name?",
-    email: "Email address (required)",
-    phone: "+211 920333207",
-    type: ["New Project", "Existing Project", "Consultation", "Other"],
-    description: "Briefly describe what you want to build or need help with",
-    budget: ["Under $300", "$300 – $1,000", "$1,000+", "Not sure yet"],
-    timeline: ["Just exploring", "Within 1 month", "1–3 months", "Urgent"],
-    referenceLink: "https://google.com",
-    buttonName: "Discuss My Project",
-}
-
-export  default async function Header() {
-
-    const supabase = createClient()
-
-    const session = (await supabase).auth.getUser()
+export default function Header() {
+    const [open, setOpen] = useState(false);
 
     return (
-        <nav className="flex flex-row w-full items-center justify-between p-6">
-            <Link href={'/'} className="font-bold text-xl">
-                <span className="text-foreground">J</span>A
-            </Link>
-            <ul className="sm:flex flex-row gap-4 items-center hidden">
-                {
-                    NavLink.map((link) =>(
-                    <li key={link.title}>
-                        <Link href={link.url} >{link.title}</Link>
-                    </li>
-                ))
-                }
-                <Contact
-                    name={form.name}
-                    email={form.email}
-                    phone={form.phone}
-                    type={form.type}
-                    description={form.description}
-                    budget={form.budget}
-                    timeline={form.timeline}
-                    referenceLink={form.referenceLink}
-                />
-                <Button variant={"default"}>
-                    <Link href={'/dashboard'}>{!session ? "Login" : "Dashboard"}</Link>
-                </Button>
-            </ul>
-        </nav>
+        <header className="absolute inset-x-0 top-0 z-30">
+            <nav className="mx-auto flex max-w-7xl items-center justify-between px-6 py-5 sm:px-10">
+                <Link href="/" className="font-serif text-2xl italic text-ink">
+                    Joseph Akaro
+                </Link>
+
+                <ul className="hidden items-center gap-1 rounded-full border border-black/5 bg-white/60 p-1 backdrop-blur md:flex">
+                    {navLinks.map((link) => (
+                        <li key={link.title}>
+                            <Link
+                                href={link.url}
+                                className="block rounded-full px-4 py-1.5 text-sm text-ink/80 transition hover:bg-white hover:text-ink"
+                            >
+                                {link.title}
+                            </Link>
+                        </li>
+                    ))}
+                </ul>
+
+                <div className="hidden md:block">
+                    <GetInTouch />
+                </div>
+
+                <button
+                    type="button"
+                    aria-label={open ? "Close menu" : "Open menu"}
+                    aria-expanded={open}
+                    onClick={() => setOpen((v) => !v)}
+                    className="grid size-10 place-items-center rounded-full bg-white/70 text-ink shadow-sm backdrop-blur md:hidden"
+                >
+                    {open ? <X className="size-5" /> : <Menu className="size-5" />}
+                </button>
+            </nav>
+
+            {open && (
+                <div className="mx-4 rounded-3xl border border-black/5 bg-white/95 p-6 shadow-xl backdrop-blur md:hidden">
+                    <ul className="flex flex-col gap-4 text-lg text-ink">
+                        {navLinks.map((link) => (
+                            <li key={link.title}>
+                                <Link href={link.url} onClick={() => setOpen(false)}>
+                                    {link.title}
+                                </Link>
+                            </li>
+                        ))}
+                    </ul>
+                    <div className="mt-6">
+                        <GetInTouch />
+                    </div>
+                </div>
+            )}
+        </header>
     );
 }

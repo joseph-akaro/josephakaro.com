@@ -1,58 +1,66 @@
 import Image from "next/image";
-import { Button } from "./ui/button";
-import { form } from "./Header";
-import useFadeIn from "@/hooks/useFadeIn";
-
 import Link from "next/link";
-import { Linkedin, Github, Youtube } from "@boxicons/react"
-import { Briefcase } from "lucide-react";
-import Contact from "./forms/Contact";
+import { Linkedin, Github, Youtube } from "@boxicons/react";
+import { Sparkles } from "lucide-react";
+import { socials } from "@/lib/site";
+import { GetInTouch } from "./site/Shared";
 
 export default function Hero() {
-
   return (
-    <section className="flex sm:flex-row flex-col-reverse sm:items-center sm:justify-between justify-center sm:px-20 px-10 h-dvh gap-5">
-      <div className="flex flex-col max-w-lg gap-2 sm:text-left text-center sm:py-24 sm:px-6 py-10">
-        <h2 className="text-lg">Hello!👋🏾 I am</h2>
-        <h1 className="sm:text-5xl text-4xl font-bold">JOSEPH AKARO</h1>
-        <h2 className="text-xl">Software Engineer | Open-Source Contributor</h2>
-        <p className="text-muted-foreground">
-          Building clean, scalable, and reliable digital solutions. 
-          Full-stack development, WordPress engineering, API integrations, 
-          and open-source projects empowering businesses and developers across East Africa.
+    <section className="relative isolate overflow-hidden pt-28 sm:pt-32">
+      <div className="glow-top pointer-events-none absolute inset-0 -z-10" />
+
+      <div className="mx-auto flex max-w-7xl flex-col items-center px-6 text-center sm:px-10">
+        <span className="inline-flex items-center gap-2 rounded-full border border-black/5 bg-white/70 px-4 py-1.5 text-xs text-ink/80 shadow-sm backdrop-blur">
+          <Sparkles className="size-3.5 text-lime-600" />
+          Software Engineer · Research Coordinator at OneHope
+        </span>
+
+        <h1 className="relative z-10 mt-6 text-5xl leading-[0.95] tracking-tight text-ink sm:text-8xl">
+          Hi, I&apos;m Joseph
+        </h1>
+        <p className="relative z-10 font-serif text-6xl italic leading-[0.95] text-ink sm:text-9xl">
+          Software Engineer
         </p>
-        <div className="flex flex-row items-start sm:justify-start justify-center gap-4 w-full mt-4">
-            <Button variant={"default"} className="font-italic"><span className="flex mr-2">View My Work</span><Briefcase /></Button>
-            <Contact
-                name={form.name}
-                email={form.email}
-                phone={form.phone}
-                type={form.type}
-                description={form.description}
-                budget={form.budget}
-                timeline={form.timeline}
-                referenceLink={form.referenceLink}
-            />
+
+        {/* Portrait sits behind the title and fades into the page */}
+        <div className="relative -mt-6 h-[340px] w-[260px] sm:-mt-14 sm:h-[480px] sm:w-[360px]">
+          <Image
+            src="/Joseph-Akaro.png"
+            alt="Joseph Akaro"
+            fill
+            priority
+            sizes="(min-width: 640px) 360px, 260px"
+            className="object-cover object-[50%_30%] grayscale contrast-110 [mask-image:radial-gradient(ellipse_50%_55%_at_50%_45%,black_55%,transparent_100%)]"
+          />
+        </div>
+      </div>
+
+      {/* Bottom row: availability on the left, pitch + CTA on the right */}
+      <div className="relative z-10 mx-auto -mt-28 flex max-w-7xl flex-col items-center gap-8 px-6 pb-14 sm:-mt-40 sm:flex-row sm:items-end sm:justify-between sm:px-10">
+        <div className="flex flex-col items-center gap-5 sm:items-start">
+          <span className="inline-flex items-center gap-2 rounded-full bg-white px-4 py-2 text-xs text-ink shadow-md">
+            <span className="relative flex size-2">
+              <span className="absolute inline-flex size-full animate-ping rounded-full bg-lime-500 opacity-75" />
+              <span className="relative inline-flex size-2 rounded-full bg-lime-500" />
+            </span>
+            Available for new projects
+          </span>
+          <div className="flex items-center gap-3 text-ink/70">
+            <span className="text-sm">Follow me</span>
+            <Link href={socials.linkedin} aria-label="LinkedIn" className="hover:text-ink"><Linkedin /></Link>
+            <Link href={socials.github} aria-label="GitHub" className="hover:text-ink"><Github /></Link>
+            <Link href={socials.youtube} aria-label="YouTube" className="hover:text-ink"><Youtube /></Link>
+          </div>
         </div>
 
-        <div className="flex flex-row gap-4 w-full sm:items-start justify-center mt-10">
-          <p className="hidden sm:flex">Follow Me on</p>
-          <div className="flex gap-4 items-center justify-center">
-            <Link href={'https://www.linkedin.com/in/josephakaro/'}>
-              <Linkedin />
-            </Link>
-            <Link href={'https://github.com/joseph-akaro'}>
-              <Github />
-            </Link>
-            <Link href={'https://www.youtube.com/@josephakaro'}>
-              <Youtube />
-            </Link>
-          </div>
-      </div>
-      </div>
-      <div className="w-full items-center justify-center flex">
-        <div className="sm:w-[400] sm:h-[400] w-[300] h-[300] bg-slate-900 rounded-full border-5 border-primary overflow-hidden items-start">
-          <Image src={'/Joseph-Akaro.png'} alt="Joseph Akaro profile" width={400} height={400}/>
+        <div className="flex max-w-sm flex-col items-center gap-5 text-center sm:items-end sm:text-right">
+          <p className="text-sm leading-relaxed text-ink/70">
+            Building clean, scalable, and reliable digital solutions — full-stack development,
+            WordPress engineering, API integrations, and open-source projects for businesses
+            and developers across East Africa.
+          </p>
+          <GetInTouch />
         </div>
       </div>
     </section>

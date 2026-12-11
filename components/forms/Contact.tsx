@@ -25,13 +25,13 @@ import { Input } from "@/components/ui/input"
 import { contactType } from "@/lib/type";
 import { Send } from "lucide-react";
 
-export default function Contact({...props }: contactType) {
+export default function Contact({ trigger, ...props }: contactType & { trigger?: React.ReactNode }) {
 
     return (
         <Dialog>
             <form>
                 <DialogTrigger type="button" asChild>
-                    <Button variant={'outline'}>Contact</Button>
+                    {trigger ?? <Button variant={'outline'}>Contact</Button>}
                 </DialogTrigger>
                 <DialogContent className="sm:max-w-sm">
                     <DialogHeader className="text-center">

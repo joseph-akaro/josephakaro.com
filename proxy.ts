@@ -1,11 +1,13 @@
-import { type NextRequest } from 'next/server'
+import { NextResponse, type NextRequest } from "next/server";
+import { getAuth, isAuthConfigured } from "@/lib/auth/server";
 
-import { updateSession } from '@/lib/supabase/middleware'
-
-export default async function middleware(request: NextRequest) {
-  return await updateSession(request)
+/** Backoffice routes: send signed-out visitors to the login page and keep the session fresh. */
+export default async function proxy(request: NextRequest) {
+  // Before Neon Auth is set up, let /dashboard explain the setup steps.
+  if (!isAuthConfigured()) return NextResponse.next();
+  return getAuth().middleware({ loginUrl: "/auth/login" })(request);
 }
 
 export const config = {
-  matcher: ["/dashboard"]
-}
+  matcher: ["/dashboard/:path*"],
+};

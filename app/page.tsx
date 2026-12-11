@@ -1,17 +1,30 @@
-import Hero from "@/components/Hero";
 import Header from "@/components/Header";
-import About from "@/components/About";
-import Skills from "@/components/Skills";
+import Hero from "@/components/Hero";
+import Showcase from "@/components/Showcase";
+import Focus from "@/components/Focus";
+import Currently from "@/components/Currently";
+import Process from "@/components/Process";
 import Projects from "@/components/Projects";
+import Skills from "@/components/Skills";
+import About from "@/components/About";
+import Footer from "@/components/Footer";
+
+// Backoffice saves refresh pages instantly; this also picks up edits made directly in Supabase.
+export const revalidate = 600;
 
 export default function Home() {
   return (
-    <main>
+    <main className="bg-white text-ink">
       <Header />
       <Hero />
-      <About />
-      <Skills />
+      <Showcase />
+      <Focus />
+      <Currently />
+      <Process />
       <Projects />
+      <Skills />
+      <About />
+      <Footer />
     </main>
   );
 }

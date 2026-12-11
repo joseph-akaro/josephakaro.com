@@ -1,178 +1,75 @@
-import { Auth0, Aws, Css3, Docker, Firebase, Flask, Git, Html5, Javascript, Mongodb, MySql, NeonTech, NextJs, Nodejs, Php, Postgresql, Python, ReactIcon, Supabase, TailwindCss, Vercel, ViteJs, Wordpress } from "@boxicons/react";
-import { CardTitle, Card, CardContent, CardHeader, CardDescription, CardAction, CardFooter } from "./ui/card";
-import React from "react";
+import {
+  Auth0, Css3, Firebase, Flask, Html5, Javascript, MySql, NeonTech, NextJs, Nodejs,
+  Php, Postgresql, ReactIcon, Supabase, TailwindCss, Vercel, ViteJs, Wordpress,
+  Aws, Gitlab, Kubernetes,
+} from "@boxicons/react";
+import { Workflow } from "lucide-react";
+import { Kicker, SectionTitle } from "./site/Shared";
 
-interface stackProp {
-  title: string;
-  icons: React.ReactNode
-}
+const groups = [
+  {
+    title: "Frontend",
+    note: "Frameworks & languages",
+    items: [
+      { icon: NextJs, name: "Next.js" }, { icon: ReactIcon, name: "React" }, { icon: ViteJs, name: "Vite" },
+      { icon: Wordpress, name: "WordPress" }, { icon: Html5, name: "HTML" }, { icon: Css3, name: "CSS" },
+      { icon: TailwindCss, name: "Tailwind" }, { icon: Javascript, name: "JavaScript" },
+    ],
+  },
+  {
+    title: "Backend",
+    note: "Frameworks & services",
+    items: [
+      { icon: Nodejs, name: "Node.js" }, { icon: Flask, name: "Flask" }, { icon: Php, name: "PHP" },
+      { icon: Supabase, name: "Supabase" }, { icon: Firebase, name: "Firebase" }, { icon: Auth0, name: "Auth0" },
+    ],
+  },
+  {
+    title: "Databases",
+    note: "Storage & data",
+    items: [
+      { icon: MySql, name: "MySQL" }, { icon: Postgresql, name: "PostgreSQL" }, { icon: NeonTech, name: "Neon" },
+    ],
+  },
+  {
+    title: "Cloud & DevOps",
+    note: "Infrastructure & pipelines",
+    items: [
+      { icon: Aws, name: "AWS" }, { icon: Kubernetes, name: "Kubernetes" }, { icon: Workflow, name: "Jenkins" },
+      { icon: Gitlab, name: "GitLab CI" }, { icon: Vercel, name: "Vercel" },
+    ],
+  },
+];
 
 export default function Skills() {
-
   return (
-    <section id="skills" className="flex flex-col sm:items-start items-center justify-center gap-10 sm:px-20 px-10 py-30">
-      <div className="flex flex-col gap-2 items-start w-full">
-          <h2>// Skills</h2>
-          <h1 className="text-4xl"><span className="text-foreground">Tech </span>Stack</h1>
+    <section id="skills" className="mx-auto max-w-7xl px-6 py-20 sm:px-10">
+      <div className="text-center">
+        <Kicker>Tech Stack</Kicker>
+        <SectionTitle className="mt-2">Tools I build with</SectionTitle>
       </div>
-      <div className="w-full grid sm:grid-cols-2 grid-cols-1 gap-6">
-        <Card className="w-full">
-          <CardHeader>
-            <CardTitle>FRONTEND</CardTitle>
-            <CardDescription>
-              Frontend Frameworks and Langauges
-            </CardDescription>
-          </CardHeader>
-          <CardContent className="flex flex-row flex-wrap gap-4">
-            <div className="flex gap-2 px-1 py-1 bg-muted rounded-md max-w-xl w-26 items-center justify-center hover:text-primary">
-              <NextJs />
-              <span>Next.js</span>
-            </div>
-            <div className="flex gap-2 px-1 py-1 bg-muted rounded-md max-w-xl w-26 items-center justify-center hover:text-primary">
-              <ReactIcon />
-              <span>React</span>
-            </div>
-            <div className="flex gap-2 px-1 py-1 bg-muted rounded-md max-w-xl w-26 items-center justify-center hover:text-primary">
-              <ViteJs />
-              <span>Vite</span>
-            </div>
-            <div className="flex gap-2 px-1 py-1 bg-muted rounded-md max-w-xl w-26 items-center justify-center hover:text-primary">
-              <Wordpress />
-              <span>WordPress</span>
-            </div>
-            <div className="flex gap-2 px-1 py-1 bg-muted rounded-md max-w-xl w-26 items-center justify-center hover:text-primary">
-              <Html5 />
-              <span>Html</span>
-            </div>
-            <div className="flex gap-2 px-1 py-1 bg-muted rounded-md max-w-xl w-26 items-center justify-center hover:text-primary">
-              <Css3 />
-              <span>CSS</span>
-            </div>
-            <div className="flex gap-2 px-1 py-1 bg-muted rounded-md max-w-xl w-26 items-center justify-center hover:text-primary">
-              <TailwindCss />
-              <span>Tailwind</span>
-            </div>
-            <div className="flex gap-2 px-1 py-1 bg-muted rounded-md max-w-xl w-26 items-center justify-center hover:text-primary">
-              <Javascript />
-              <span>Javacript</span>
-            </div>
-          </CardContent>
-        </Card>
 
-        <Card className="w-full">
-          <CardHeader>
-            <CardTitle>BACKEND</CardTitle>
-            <CardDescription>
-              Backend Framework and Services
-            </CardDescription>
-          </CardHeader>
-          <CardContent className="flex flex-row flex-wrap gap-4">
-            <div className="flex gap-2 px-1 py-1 bg-muted rounded-md max-w-xl w-26 items-center justify-center hover:text-primary">
-              <Nodejs />
-              <span>Node.js</span>
+      <div className="mt-14 grid gap-px overflow-hidden rounded-3xl border border-black/5 bg-black/5 sm:grid-cols-2">
+        {groups.map((g) => (
+          <div key={g.title} className="bg-white p-8">
+            <div className="flex items-baseline justify-between">
+              <h3 className="text-xl text-ink">{g.title}</h3>
+              <span className="font-serif text-sm italic text-ink/50">{g.note}</span>
             </div>
-            <div className="flex gap-2 px-1 py-1 bg-muted rounded-md max-w-xl w-26 items-center justify-center hover:text-primary">
-              <Flask />
-              <span>Flask</span>
+            <div className="mt-6 flex flex-wrap gap-2">
+              {g.items.map(({ icon: Icon, name }) => (
+                <span
+                  key={name}
+                  className="inline-flex items-center gap-2 rounded-full bg-neutral-100 px-3 py-1.5 text-sm text-ink/80 transition hover:bg-lime hover:text-ink"
+                >
+                  <Icon className="size-4" />
+                  {name}
+                </span>
+              ))}
             </div>
-            <div className="flex gap-2 px-1 py-1 bg-muted rounded-md max-w-xl w-26 items-center justify-center hover:text-primary">
-              <Php />
-              <span>Php</span>
-            </div>
-            <div className="flex gap-2 px-1 py-1 bg-muted rounded-md max-w-xl w-26 items-center justify-center hover:text-primary">
-              <Supabase />
-              <span>Supabase</span>
-            </div>
-            <div className="flex gap-2 px-1 py-1 bg-muted rounded-md max-w-xl w-26 items-center justify-center hover:text-primary">
-              <Firebase />
-              <span>Firebase</span>
-            </div>
-            <div className="flex gap-2 px-1 py-1 bg-muted rounded-md max-w-xl w-26 items-center justify-center hover:text-primary">
-              <Vercel />
-              <span>Vercel</span>
-            </div>
-            <div className="flex gap-2 px-1 py-1 bg-muted rounded-md max-w-xl w-26 items-center justify-center hover:text-primary">
-              <Auth0 />
-              <span>Auth0</span>
-            </div>
-          </CardContent>
-        </Card>
-
-        <Card className="w-full">
-          <CardHeader>
-            <CardTitle>TOOLS</CardTitle>
-            <CardDescription>
-              Tools and Pipelines
-            </CardDescription>
-          </CardHeader>
-          <CardContent className="flex flex-row flex-wrap gap-4">
-            <div className="flex gap-2 px-1 py-1 bg-muted rounded-md max-w-xl w-26 items-center justify-center hover:text-primary">
-              <Nodejs />
-              <span>Node.js</span>
-            </div>
-            <div className="flex gap-2 px-1 py-1 bg-muted rounded-md max-w-xl w-26 items-center justify-center hover:text-primary">
-              <Flask />
-              <span>Flask</span>
-            </div>
-            <div className="flex gap-2 px-1 py-1 bg-muted rounded-md max-w-xl w-26 items-center justify-center hover:text-primary">
-              <Php />
-              <span>Php</span>
-            </div>
-            <div className="flex gap-2 px-1 py-1 bg-muted rounded-md max-w-xl w-26 items-center justify-center hover:text-primary">
-              <Supabase />
-              <span>Supabase</span>
-            </div>
-            <div className="flex gap-2 px-1 py-1 bg-muted rounded-md max-w-xl w-26 items-center justify-center hover:text-primary">
-              <Firebase />
-              <span>Firebase</span>
-            </div>
-            <div className="flex gap-2 px-1 py-1 bg-muted rounded-md max-w-xl w-26 items-center justify-center hover:text-primary">
-              <Vercel />
-              <span>Vercel</span>
-            </div>
-            <div className="flex gap-2 px-1 py-1 bg-muted rounded-md max-w-xl w-26 items-center justify-center hover:text-primary">
-              <Auth0 />
-              <span>Auth0</span>
-            </div>
-          </CardContent>
-        </Card>
-
-        <Card className="w-full">
-          <CardHeader>
-            <CardTitle>DATABASES</CardTitle>
-            <CardDescription>
-              Database & Tools
-            </CardDescription>
-          </CardHeader>
-          <CardContent className="flex flex-row flex-wrap gap-4">
-            <div className="flex gap-2 px-1 py-1 bg-muted rounded-md max-w-xl w-26 items-center justify-center hover:text-primary">
-              <MySql />
-              <span>MySql</span>
-            </div>
-            <div className="flex gap-2 px-1 py-1 bg-muted rounded-md max-w-xl w-26 items-center justify-center hover:text-primary">
-              <Postgresql />
-              <span>Postgresql</span>
-            </div>
-            <div className="flex gap-2 px-1 py-1 bg-muted rounded-md max-w-xl w-26 items-center justify-center hover:text-primary">
-              <NeonTech />
-              <span>Neon</span>
-            </div>
-          </CardContent>
-        </Card>
+          </div>
+        ))}
       </div>
     </section>
   );
-}
-
-const Stack = ({...props}: stackProp)=> {
-  return(
-    <Card className="p-8">
-      <CardTitle>
-        {props.title}
-      </CardTitle>
-      <CardContent className="gap-4 text-xl grid grid-rows-2 grid-cols-4 w-full">
-        {props.icons}
-      </CardContent>
-    </Card>
-  )
 }

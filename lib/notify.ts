@@ -100,7 +100,7 @@ type Email = { to: string; subject: string; html: string; text: string; replyTo?
 /** Sends one email through Resend. Returns an error message instead of throwing. */
 export async function sendEmail(e: Email): Promise<string | null> {
   const key = process.env.RESEND_API_KEY;
-  if (!key) return "Email isn't set up (RESEND_API_KEY missing).";
+  if (!key) return "RESEND_API_KEY isn't set on the server that's running the site. Add it to its environment variables and restart or redeploy.";
   try {
     const res = await fetch("https://api.resend.com/emails", {
       method: "POST",
@@ -118,10 +118,15 @@ export async function sendEmail(e: Email): Promise<string | null> {
     if (res.ok) return null;
     const body = await res.text();
     console.error("Email failed:", res.status, body);
-    return `Email failed (${res.status}).`;
+    // Resend explains rejections in JSON ({ message }); pass that on so the cause is visible in the backoffice.
+    let reason = "";
+    try {
+      reason = String(JSON.parse(body).message ?? "");
+    } catch {}
+    return `Resend rejected the email (${res.status})${reason ? `: ${reason}` : "."}`;
   } catch (err) {
     console.error("Email failed:", (err as Error).message);
-    return "Email failed to send.";
+    return `Couldn't reach Resend: ${(err as Error).message}`;
   }
 }
 

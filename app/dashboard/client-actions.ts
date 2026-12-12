@@ -91,7 +91,7 @@ export async function saveClientProject(_prev: ClientFormState, fd: FormData): P
   let notice = "";
   if (fd.get("send_invite") === "on") {
     const err = await sendEmail(clientInviteEmail({ clientName: p.client_name, clientEmail: p.client_email, title: p.title }));
-    notice = err ? `&invite=failed` : `&invite=sent`;
+    notice = err ? `&invite=failed&reason=${encodeURIComponent(err.slice(0, 300))}` : `&invite=sent`;
   }
 
   refresh(projectId ?? undefined);
@@ -113,7 +113,7 @@ export async function sendInvite(fd: FormData) {
   const [p] = await sql`select client_name, client_email, title from client_projects where id = ${id}`;
   if (!p) return;
   const err = await sendEmail(clientInviteEmail({ clientName: p.client_name, clientEmail: p.client_email, title: p.title }));
-  redirect(`/dashboard/clients/${id}?invite=${err ? "failed" : "sent"}`);
+  redirect(`/dashboard/clients/${id}?invite=${err ? `failed&reason=${encodeURIComponent(err.slice(0, 300))}` : "sent"}`);
 }
 
 export async function setStage(fd: FormData) {

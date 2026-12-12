@@ -72,7 +72,8 @@ export default async function ClientProjectPage({
       {banner && <p className="mb-6 rounded-xl border border-lime-300 bg-lime-50 px-4 py-3 text-sm text-lime-900">{banner}</p>}
       {query.invite === "failed" && (
         <p className="mb-6 rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700">
-          Saved, but the invite email didn&apos;t send. Check RESEND_API_KEY and that your sender domain is verified in Resend.
+          The invite email didn&apos;t send{query.saved ? ", but the project was saved" : ""}.{" "}
+          {query.reason ? <span className="font-medium">{query.reason.slice(0, 300)}</span> : "Check the server log for details."}
         </p>
       )}
 

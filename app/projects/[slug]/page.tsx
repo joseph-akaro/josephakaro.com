@@ -18,7 +18,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   return {
     title: `${project.title} · Joseph Akaro`,
     description: project.summary,
-    openGraph: project.cover_url ? { images: [project.cover_url] } : undefined,
+    // The link-preview image comes from ./opengraph-image.tsx.
   };
 }
 

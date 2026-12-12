@@ -1,6 +1,8 @@
 import "./globals.css";
 import { Urbanist, Instrument_Serif } from "next/font/google";
+import type { Metadata } from "next";
 import { cn } from "@/lib/utils";
+import { siteUrl } from "@/lib/notify";
 
 const urbanist = Urbanist({ subsets: ["latin"], variable: "--font-sans" });
 const instrumentSerif = Instrument_Serif({
@@ -10,9 +12,15 @@ const instrumentSerif = Instrument_Serif({
   variable: "--font-serif",
 });
 
-export const metadata = {
+const description = "Full Stack Developer with specialization in backend and system architecture";
+
+export const metadata: Metadata = {
+  // Makes the link-preview image URLs absolute, which LinkedIn, X and WhatsApp require.
+  metadataBase: new URL(siteUrl()),
   title: "Joseph Akaro",
-  description: "Full Stack Developer with specilization in backend and system architecture",
+  description,
+  openGraph: { siteName: "Joseph Akaro", title: "Joseph Akaro", description, type: "website" },
+  twitter: { card: "summary_large_image" },
 };
 
 export default function RootLayout({

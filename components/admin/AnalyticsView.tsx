@@ -22,7 +22,7 @@ export function AnalyticsView({ report, settings, basePath = "/dashboard/analyti
 
   return (
     <>
-      <PageHeader title="Business" subtitle="Leads, sales, money in and out, and what to set aside for tax." />
+      <PageHeader title="Analytics" subtitle="Leads, sales, money in and out, and what to set aside for tax." />
 
       <div className="mb-6 flex flex-wrap items-center justify-between gap-3">
         <PeriodTabs current={range.key} basePath={basePath} />

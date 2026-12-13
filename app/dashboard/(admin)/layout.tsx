@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { Briefcase, ExternalLink, FolderKanban, Inbox, Images, LayoutDashboard, Package, PenLine, Star, UserRound } from "lucide-react";
+import { Briefcase, ChartColumn, ExternalLink, FolderKanban, Inbox, Images, LayoutDashboard, Package, PenLine, ReceiptText, Star, UserRound, Wallet } from "lucide-react";
 import { LogoutButton } from "@/components/logout-button";
 import { requireAdmin } from "@/lib/admin";
 
@@ -16,6 +16,9 @@ const nav = [
   { href: "/dashboard/posts", label: "Blog posts", icon: PenLine },
   { href: "/dashboard/inquiries", label: "Inquiries", icon: Inbox },
   { href: "/dashboard/clients", label: "Clients", icon: Briefcase },
+  { href: "/dashboard/analytics", label: "Business", icon: ChartColumn },
+  { href: "/dashboard/invoices", label: "Invoices", icon: ReceiptText },
+  { href: "/dashboard/expenses", label: "Expenses", icon: Wallet },
   { href: "/dashboard/reviews", label: "Reviews", icon: Star },
   { href: "/dashboard/social", label: "Social assets", icon: Images },
 ];

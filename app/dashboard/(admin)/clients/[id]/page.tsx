@@ -12,6 +12,8 @@ import { DeleteButton } from "@/components/admin/ui";
 import { AddMilestoneForm, ClientProjectForm, PostUpdateForm } from "@/components/admin/ClientForms";
 import { MilestoneList, ProgressBar, StageStepper, StatusBadge, UpdatesFeed } from "@/components/portal/Progress";
 import { cn } from "@/lib/utils";
+import { formatDay as formatInvoiceDay, invoiceState, invoiceTotals, loadInvoices, money } from "@/lib/finance";
+import { InvoiceStatePill } from "@/components/admin/FinanceBits";
 
 const nextStatus = { upcoming: "in_progress", in_progress: "done", done: "upcoming" } as const;
 const statusLabel = { upcoming: "Start", in_progress: "Mark done", done: "Reopen" } as const;
@@ -39,6 +41,10 @@ export default async function ClientProjectPage({
     sql`select * from milestones where project_id = ${id} order by sort_order, created_at`.then((r) => serialize<Milestone>(r)),
     sql`select * from project_updates where project_id = ${id} order by created_at desc`.then((r) => serialize<ProjectUpdate>(r)),
   ]);
+  const invoices = await loadInvoices(sql, { projectId: id });
+  const paidByCurrency = new Map<string, number>();
+  for (const i of invoices) paidByCurrency.set(i.currency, (paidByCurrency.get(i.currency) ?? 0) + invoiceTotals(i, i.payments).paid);
+  const paidSoFar = [...paidByCurrency].filter(([, v]) => v > 0).map(([c, v]) => money(v, c));
   if (!project) notFound();
   const progress = progressOf(project.stage, milestones, project.status);
 
@@ -122,6 +128,29 @@ export default async function ClientProjectPage({
         </div>
         <StageStepper stage={project.stage} status={project.status} />
         <ProgressBar value={progress} className="mt-8" />
+      </section>
+
+      <section className="mt-6 rounded-3xl bg-white p-6 shadow-sm ring-1 ring-black/5">
+        <div className="flex flex-wrap items-center justify-between gap-3">
+          <div>
+            <h2 className="text-xl tracking-tight">Invoices</h2>
+            {invoices.length > 0 && <p className="text-sm text-ink/55">{paidSoFar.length ? `Paid so far: ${paidSoFar.join(" + ")}` : "Nothing paid yet"}</p>}
+          </div>
+          <Link href={`/dashboard/invoices/new?project=${project.id}`} className="rounded-full bg-ink px-4 py-2 text-sm text-white transition hover:bg-black">New invoice</Link>
+        </div>
+        {invoices.length > 0 && (
+          <ul className="mt-4 divide-y divide-black/5 border-t border-black/5">
+            {invoices.map((i) => (
+              <li key={i.id}>
+                <Link href={`/dashboard/invoices/${i.id}`} className="flex items-center gap-3 py-3 text-sm hover:opacity-70">
+                  <span className="min-w-0 flex-1"><span className="font-medium">{i.number}</span> <span className="text-ink/50">· {formatInvoiceDay(i.issue_date)}</span></span>
+                  <span className="tabular-nums">{money(invoiceTotals(i).total, i.currency)}</span>
+                  <InvoiceStatePill state={invoiceState(i, i.payments)} />
+                </Link>
+              </li>
+            ))}
+          </ul>
+        )}
       </section>
 
       <div className="mt-6 grid gap-6 lg:grid-cols-2">

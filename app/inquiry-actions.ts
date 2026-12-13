@@ -15,6 +15,8 @@ export type InquiryInput = {
   budget: string;
   timeline: string;
   referenceLink: string;
+  /** First-touch channel remembered in the browser: utm_source, referring site or "direct". */
+  source?: string;
   /** Honeypot: hidden from people, often filled by bots. */
   website: string;
   /** ms since the form opened; instant submissions are bots. */
@@ -38,6 +40,7 @@ export async function submitInquiry(raw: InquiryInput): Promise<InquiryResult> {
     budget: clip(raw.budget, 60),
     timeline: clip(raw.timeline, 60),
     referenceLink: clip(raw.referenceLink, 500),
+    source: clip(raw.source, 80).toLowerCase().replace(/[^a-z0-9._ -]/g, ""),
   };
 
   // Bots: pretend success so they don't retry, but store nothing.
@@ -65,9 +68,9 @@ export async function submitInquiry(raw: InquiryInput): Promise<InquiryResult> {
     if (recent.n > 0) return { ok: false, error: "Your inquiry already came through — I'll be in touch soon." };
 
     const [row] = await sql`
-      insert into inquiries (name, email, phone, inquiry_type, description, budget, timeline, reference_link)
+      insert into inquiries (name, email, phone, inquiry_type, description, budget, timeline, reference_link, source)
       values (${input.name}, ${input.email}, ${input.phone || null}, ${input.type}, ${input.description},
-              ${input.budget || null}, ${input.timeline || null}, ${input.referenceLink || null})
+              ${input.budget || null}, ${input.timeline || null}, ${input.referenceLink || null}, ${input.source || null})
       returning id`;
 
     const reference = "AK-" + String(row.id).slice(0, 6).toUpperCase();

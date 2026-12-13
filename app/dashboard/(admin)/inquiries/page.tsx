@@ -6,6 +6,7 @@ import { deleteInquiry, setInquiryStatus } from "@/app/dashboard/actions";
 import { Notice, PageHeader } from "@/components/admin/PageHeader";
 import { DeleteButton } from "@/components/admin/ui";
 import { cn } from "@/lib/utils";
+import { sourceLabel } from "@/lib/finance";
 
 type Inquiry = {
   id: string;
@@ -15,6 +16,7 @@ type Inquiry = {
   inquiry_type: string;
   description: string;
   budget: string | null;
+  source: string | null;
   timeline: string | null;
   reference_link: string | null;
   status: "new" | "replied" | "archived";
@@ -98,7 +100,7 @@ export default async function AdminInquiries({ searchParams }: { searchParams: P
                 </div>
 
                 <div className="mt-4 flex flex-wrap gap-2 text-xs">
-                  {[q.inquiry_type, q.budget, q.timeline].filter(Boolean).map((t) => (
+                  {[q.inquiry_type, q.budget, q.timeline, q.source && `via ${sourceLabel(q.source)}`].filter(Boolean).map((t) => (
                     <span key={t} className="rounded-full bg-neutral-100 px-2.5 py-1 text-ink/70">{t}</span>
                   ))}
                 </div>

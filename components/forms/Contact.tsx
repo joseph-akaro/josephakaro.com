@@ -9,6 +9,7 @@ import {
 import { Button } from "@/components/ui/button";
 import { Dialog, DialogContent, DialogDescription, DialogTitle, DialogTrigger } from "@/components/ui/dialog";
 import { submitInquiry, type InquiryInput } from "@/app/inquiry-actions";
+import { readLeadSource } from "@/components/LeadSource";
 import { form as options } from "@/lib/site";
 import { cn } from "@/lib/utils";
 
@@ -28,7 +29,7 @@ export default function Contact({ trigger }: { trigger?: ReactNode }) {
 
 // ---------------------------------------------------------------------------
 
-type Data = Omit<InquiryInput, "website" | "elapsed">;
+type Data = Omit<InquiryInput, "website" | "elapsed" | "source">;
 type FieldError = { message: string; field?: keyof InquiryInput } | null;
 
 const typeCards = [
@@ -108,7 +109,7 @@ function InquiryFlow({ onClose }: { onClose: () => void }) {
     if (step < steps.length - 1) return go(step + 1);
 
     setSending(true);
-    const result = await submitInquiry({ ...data, website: honeypot.current?.value ?? "", elapsed: Date.now() - openedAt.current });
+    const result = await submitInquiry({ ...data, source: readLeadSource(), website: honeypot.current?.value ?? "", elapsed: Date.now() - openedAt.current });
     setSending(false);
     if (result.ok) {
       setDone({ reference: result.reference, name: result.name });

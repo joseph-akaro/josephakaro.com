@@ -3,6 +3,7 @@ import { Urbanist, Instrument_Serif } from "next/font/google";
 import type { Metadata } from "next";
 import { cn } from "@/lib/utils";
 import { siteUrl } from "@/lib/notify";
+import { LeadSource } from "@/components/LeadSource";
 
 const urbanist = Urbanist({ subsets: ["latin"], variable: "--font-sans" });
 const instrumentSerif = Instrument_Serif({
@@ -32,6 +33,7 @@ export default function RootLayout({
     <html lang="en" data-scroll-behavior="smooth" className={cn("font-sans", urbanist.variable, instrumentSerif.variable)}>
       <body className="antialiased">
         {children}
+        <LeadSource />
       </body>
     </html>
   );

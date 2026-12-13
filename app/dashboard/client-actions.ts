@@ -4,7 +4,8 @@ import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
 import { requireAdmin } from "@/lib/admin";
 import { isUuid, progressOf, stageLabel, stages, type Milestone, type Stage } from "@/lib/clients";
-import { clientInviteEmail, clientUpdateEmail, sendEmail } from "@/lib/notify";
+import { clientInviteEmail, clientUpdateEmail, reviewRequestEmail, sendEmail } from "@/lib/notify";
+import { getProfile } from "@/lib/profile";
 
 export type ClientFormState = { error?: string; notice?: string } | undefined;
 
@@ -114,6 +115,26 @@ export async function sendInvite(fd: FormData) {
   if (!p) return;
   const err = await sendEmail(clientInviteEmail({ clientName: p.client_name, clientEmail: p.client_email, title: p.title }));
   redirect(`/dashboard/clients/${id}?invite=${err ? `failed&reason=${encodeURIComponent(err.slice(0, 300))}` : "sent"}`);
+}
+
+/** Emails the client links to review you on Google and/or Trustpilot (whichever are set in Profile → Review links). */
+export async function requestReview(fd: FormData) {
+  const { sql } = await requireAdmin();
+  const id = text(fd, "id");
+  if (!isUuid(id)) return;
+  const [[p], profile] = await Promise.all([sql`select client_name, client_email, title from client_projects where id = ${id}`, getProfile()]);
+  if (!p) return;
+
+  const links = [
+    { label: "Google", href: profile.googleReviewUrl },
+    { label: "Trustpilot", href: profile.trustpilotUrl },
+  ].filter((l) => l.href);
+  let err: string | null = links.length ? null : "Add your Google or Trustpilot review link in Profile → Review links first.";
+  if (!err) err = await sendEmail(reviewRequestEmail({ clientName: p.client_name, clientEmail: p.client_email, title: p.title, links }));
+  if (!err) await sql`update client_projects set review_requested_at = now() where id = ${id}`;
+
+  refresh(id);
+  redirect(`/dashboard/clients/${id}?review=${err ? `failed&reason=${encodeURIComponent(err.slice(0, 300))}` : "sent"}`);
 }
 
 export async function setStage(fd: FormData) {

@@ -164,3 +164,28 @@ create table if not exists profile (
   updated_at  timestamptz not null default now()
 );
 insert into profile (id) values (1) on conflict (id) do nothing;
+
+-- Client reviews shown on the homepage. Copied in from Google / Trustpilot (with a link back
+-- to the original) or collected directly; managed in the backoffice.
+create table if not exists reviews (
+  id           uuid primary key default gen_random_uuid(),
+  source       text not null default 'google' check (source in ('google', 'trustpilot', 'direct')),
+  author       text not null,
+  role         text,
+  rating       smallint not null check (rating between 1 and 5),
+  body         text not null,
+  review_url   text,
+  reviewed_on  date,
+  published    boolean not null default true,
+  featured     boolean not null default false,
+  sort_order   integer not null default 0,
+  created_at   timestamptz not null default now(),
+  updated_at   timestamptz not null default now()
+);
+create index if not exists reviews_published_idx on reviews (published, featured desc, sort_order, reviewed_on desc);
+drop trigger if exists reviews_touch on reviews;
+create trigger reviews_touch before update on reviews
+  for each row execute function touch_updated_at();
+
+-- When a client was last asked for a review (so it isn't sent twice by accident).
+alter table client_projects add column if not exists review_requested_at timestamptz;

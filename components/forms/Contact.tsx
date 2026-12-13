@@ -41,7 +41,7 @@ const typeCards = [
 const steps = [
   { title: "What can I help with?", sub: "Pick the one that fits best." },
   { title: "Tell me about it", sub: "A few sentences is perfect — goals, users, what success looks like." },
-  { title: "Budget & timeline", sub: "Rough is fine. Projects typically start from $300." },
+  { title: "Budget & timeline", sub: "A rough range is fine. It helps me suggest the right package." },
   { title: "Where can I reach you?", sub: "I reply personally within 24–48 hours." },
 ];
 

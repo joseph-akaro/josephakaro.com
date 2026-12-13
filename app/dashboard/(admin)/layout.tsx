@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { Briefcase, ExternalLink, FolderKanban, Inbox, Images, LayoutDashboard, PenLine, UserRound } from "lucide-react";
+import { Briefcase, ExternalLink, FolderKanban, Inbox, Images, LayoutDashboard, Package, PenLine, Star, UserRound } from "lucide-react";
 import { LogoutButton } from "@/components/logout-button";
 import { requireAdmin } from "@/lib/admin";
 
@@ -11,10 +11,12 @@ export const metadata = { title: "Backoffice · Joseph Akaro", robots: { index: 
 const nav = [
   { href: "/dashboard", label: "Overview", icon: LayoutDashboard },
   { href: "/dashboard/profile", label: "Profile", icon: UserRound },
+  { href: "/dashboard/services", label: "Services", icon: Package },
   { href: "/dashboard/projects", label: "Projects", icon: FolderKanban },
   { href: "/dashboard/posts", label: "Blog posts", icon: PenLine },
   { href: "/dashboard/inquiries", label: "Inquiries", icon: Inbox },
   { href: "/dashboard/clients", label: "Clients", icon: Briefcase },
+  { href: "/dashboard/reviews", label: "Reviews", icon: Star },
   { href: "/dashboard/social", label: "Social assets", icon: Images },
 ];
 

@@ -190,6 +190,13 @@ export default function ProfileForm({ profile, updatedAt }: { profile: Profile; 
         </div>
       </Section>
 
+      <Section title="Review links" hint="Where clients leave a review. Used by the homepage Reviews section and the “Ask for a review” email.">
+        <div className="grid gap-4 sm:grid-cols-2">
+          {text("googleReviewUrl", "Google review link", { placeholder: "https://g.page/r/…/review" })}
+          {text("trustpilotUrl", "Trustpilot page", { placeholder: "https://www.trustpilot.com/review/josephakaro.com" })}
+        </div>
+      </Section>
+
       {/* Sticky save bar */}
       <div className="fixed inset-x-0 bottom-0 z-20 border-t border-black/5 bg-white/90 backdrop-blur md:left-60">
         <div className="mx-auto flex max-w-5xl items-center justify-between gap-4 px-5 py-3 sm:px-8">

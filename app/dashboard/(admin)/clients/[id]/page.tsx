@@ -1,11 +1,11 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { ArrowDown, ArrowUp, ExternalLink, Mail, Trash2 } from "lucide-react";
+import { ArrowDown, ArrowUp, ExternalLink, Mail, Star, Trash2 } from "lucide-react";
 import { requireAdmin } from "@/lib/admin";
 import { serialize } from "@/lib/db";
-import { isUuid, progressOf, stages, type ClientProject, type Milestone, type ProjectUpdate } from "@/lib/clients";
+import { formatDay, isUuid, progressOf, stages, type ClientProject, type Milestone, type ProjectUpdate } from "@/lib/clients";
 import {
-  deleteClientProject, deleteMilestone, deleteUpdate, moveMilestone, sendInvite, setMilestoneStatus, setStage,
+  deleteClientProject, deleteMilestone, deleteUpdate, moveMilestone, requestReview, sendInvite, setMilestoneStatus, setStage,
 } from "@/app/dashboard/client-actions";
 import { PageHeader } from "@/components/admin/PageHeader";
 import { DeleteButton } from "@/components/admin/ui";
@@ -44,6 +44,7 @@ export default async function ClientProjectPage({
 
   const banner =
     query.invite === "sent" ? `Portal invite emailed to ${project.client_email}.`
+    : query.review === "sent" ? `Review request emailed to ${project.client_email}.`
     : query.invite === "failed" ? null
     : query.saved ? "Saved — the client portal is updated."
     : null;
@@ -65,11 +66,32 @@ export default async function ClientProjectPage({
               <Mail className="size-4" /> Resend invite
             </button>
           </form>
+          <form action={requestReview}>
+            <Hidden values={{ id: project.id }} />
+            <button
+              type="submit"
+              title={project.review_requested_at ? `Last asked ${formatDay(project.review_requested_at)}` : "Email the client your Google and Trustpilot review links"}
+              className={cn(
+                "inline-flex items-center gap-2 rounded-full px-4 py-2 text-sm transition",
+                project.status === "completed" && !project.review_requested_at ? "bg-ink text-white hover:bg-black" : "text-ink/70 ring-1 ring-black/10 hover:bg-white hover:text-ink",
+              )}
+            >
+              <Star className="size-4" /> {project.review_requested_at ? "Ask again for a review" : "Ask for a review"}
+            </button>
+          </form>
           <DeleteButton action={deleteClientProject} id={project.id} label={project.title} />
         </div>
       </div>
 
       {banner && <p className="mb-6 rounded-xl border border-lime-300 bg-lime-50 px-4 py-3 text-sm text-lime-900">{banner}</p>}
+      {query.review === "failed" && (
+        <p className="mb-6 rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700">
+          The review request didn&apos;t send. <span className="font-medium">{query.reason?.slice(0, 300) ?? "Check the server log for details."}</span>
+        </p>
+      )}
+      {project.review_requested_at && !query.review && (
+        <p className="mb-6 text-sm text-ink/50">Review requested {formatDay(project.review_requested_at)}.</p>
+      )}
       {query.invite === "failed" && (
         <p className="mb-6 rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700">
           The invite email didn&apos;t send{query.saved ? ", but the project was saved" : ""}.{" "}

@@ -176,3 +176,34 @@ export function clientUpdateEmail(p: { clientName: string; clientEmail: string; 
     text: `Hi ${first}, here's the latest on "${p.title}" (${p.stageLabel}, ${p.progress}%).\n\n${p.body}\n\nView project: ${link}`,
   };
 }
+
+export function reviewRequestEmail(p: { clientName: string; clientEmail: string; title: string; links: { label: string; href: string }[] }) {
+  const first = p.clientName.split(" ")[0];
+  const lines = [
+    `Hi ${first},`,
+    `Thank you for trusting me with “${p.title}”. It's been a pleasure working with you.`,
+    `If you're happy with the work, would you leave a short review? A few honest sentences about what it was like working together help other clients decide, and it takes about a minute.`,
+  ];
+  const buttons = p.links
+    .map(
+      (l, i) =>
+        `<a href="${esc(l.href)}" style="display:inline-block;margin:6px 8px 0 0;${i === 0 ? "background:#111;color:#fff" : "background:#fff;color:#111;border:1px solid #d6d3d1"};text-decoration:none;padding:11px 20px;border-radius:999px;font-size:14px">Review on ${esc(l.label)}</a>`,
+    )
+    .join("");
+  const html = `<!doctype html><html><body style="margin:0;background:#f5f5f4;font-family:-apple-system,Segoe UI,Helvetica,Arial,sans-serif;color:#111">
+  <div style="max-width:560px;margin:0 auto;padding:32px 20px">
+    <p style="font-family:Georgia,serif;font-style:italic;font-size:20px;margin:0 0 16px">Joseph Akaro</p>
+    <div style="background:#fff;border-radius:20px;padding:28px;border:1px solid #e7e5e4">
+      <h1 style="margin:0 0 14px;font-size:22px;font-weight:500">Would you leave a quick review?</h1>
+      ${lines.map(para).join("")}
+      <div style="margin-top:16px">${buttons}</div>
+    </div>
+    <p style="text-align:center;font-size:12px;color:#a8a29e;margin-top:16px">Reply to this email any time to reach me directly.</p>
+  </div></body></html>`;
+  return {
+    to: p.clientEmail,
+    subject: `Would you leave a quick review? — ${p.title}`,
+    html,
+    text: [...lines, "", ...p.links.map((l) => `Review on ${l.label}: ${l.href}`)].join("\n\n"),
+  };
+}

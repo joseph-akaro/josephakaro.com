@@ -6,6 +6,7 @@ import Currently from "@/components/Currently";
 import Process from "@/components/Process";
 import Projects from "@/components/Projects";
 import Skills from "@/components/Skills";
+import Reviews from "@/components/Reviews";
 import About from "@/components/About";
 import Footer from "@/components/Footer";
 import { SectionScroller } from "@/components/site/SectionLink";
@@ -24,6 +25,7 @@ export default function Home() {
       <Currently />
       <Process />
       <Projects />
+      <Reviews />
       <Skills />
       <About />
       <Footer />

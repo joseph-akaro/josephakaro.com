@@ -28,6 +28,9 @@ export type Profile = {
   linkedin: string;
   github: string;
   youtube: string;
+  /** Where clients leave a review — your Google Business Profile "write a review" link and Trustpilot page. */
+  googleReviewUrl: string;
+  trustpilotUrl: string;
   roles: Role[];
   focus: FocusArea[];
 };
@@ -53,6 +56,8 @@ export const defaultProfile: Profile = {
   linkedin: "https://www.linkedin.com/in/josephakaro/",
   github: "https://github.com/joseph-akaro",
   youtube: "https://www.youtube.com/@josephakaro",
+  googleReviewUrl: "",
+  trustpilotUrl: "",
   roles: [
     {
       role: "Regional Research Coordinator",
@@ -138,6 +143,8 @@ export function normalizeProfile(input: unknown): Profile {
     linkedin: optional("linkedin", 300),
     github: optional("github", 300),
     youtube: optional("youtube", 300),
+    googleReviewUrl: optional("googleReviewUrl", 500),
+    trustpilotUrl: optional("trustpilotUrl", 500),
     roles,
     focus,
   };

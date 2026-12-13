@@ -31,6 +31,7 @@ export type ClientProject = {
   inquiry_id: string | null;
   created_at: string;
   updated_at: string;
+  review_requested_at: string | null;
 };
 
 export type Milestone = {
